@@ -1,0 +1,11 @@
+digraph E {
+ rankdir=LR;graph [fontname="DejaVu Sans",pad=0.25,nodesep=0.6,ranksep=0.9,bgcolor="white"];
+ node[shape=record,style="filled,rounded",fillcolor="#F4FAF5",color="#2D6A4F",fontname="DejaVu Sans",fontsize=11];
+ auth[label="{auth.users (Supabase Auth)|id: UUID PK\l email\l senha gerenciada pela Auth\l}"];
+ profiles[label="{public.raiz_perfis|id: UUID PK e FK\l nome: text\l telefone: text\l updated_at: timestamp\l}"];
+ products[label="{public.raiz_produtos|id: UUID PK\l owner_id: UUID FK\l nome: text\l categoria: text\l preco: numeric(12,2)\l estoque: integer\l descricao: text\l ativo: boolean\l deleted_at: timestamp\l updated_at: timestamp\l}"];
+ local[label="{cache local (web / mobile)|id UUID PK\l owner_id UUID / guest\l campos replicados\l pending: boolean\l updated_at: timestamp\l}",fillcolor="#FFF4DF",color="#B28E4A"];
+ auth -> profiles[label="1 : 0..1",dir=both,arrowhead=none,arrowtail=none];
+ auth -> products[label="1 : N",dir=both,arrowhead=none,arrowtail=none];
+ products -> local[label="replicação por UUID",style=dashed,arrowhead=normal];
+}

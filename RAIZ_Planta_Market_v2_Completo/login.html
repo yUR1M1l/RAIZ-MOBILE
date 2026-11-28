@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Login Mobile — RAIZ Marketplace v5.0</title>
+  <meta name="description" content="Acesse sua conta no ecossistema RAIZ com segurança como Cliente, Vendedor ou Entregador." />
+  <meta name="theme-color" content="#1B4332" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-hover: #143526;
+      --primary-light: #2D6A4F;
+      --accent: #52B788;
+      --accent-soft: #D8F3DC;
+      --terracotta: #C85A32;
+      --bg: #F4F6F4;
+      --surface: #FFFFFF;
+      --text: #1A261E;
+      --muted: #5C6F63;
+      --border: #DDE5E0;
+      --danger: #E53E3E;
+      --warning: #DD6B20;
+      --success: #38A169;
+      --radius: 20px;
+      --shadow: 0 12px 36px rgba(27, 67, 50, 0.08);
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Playfair Display', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #11241B;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: calc(100vh - 64px);
+      background: var(--surface);
+      border-radius: 0;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 96px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 500px) {
+      body { background-color: var(--surface); }
+      .login-container { max-width: 100%; box-shadow: none; border: none; }
+    }
+
+    .top-leaf-decor {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      opacity: 0.6;
+      pointer-events: none;
+      filter: blur(20px);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1B4332, #2D6A4F);
+      color: #fff;
+      font-size: 26px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(27, 67, 50, 0.2);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Alerta de erro de OAuth da URL */
+    .oauth-alert {
+      display: none;
+      background: #FFF5F5;
+      border: 1px solid #FEB2B2;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: #9B2C2C;
+      line-height: 1.45;
+    }
+
+    .oauth-alert strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #C53030;
+      font-size: 0.9rem;
+    }
+
+    /* Seletor de Perfis (Roles) */
+    .role-section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .role-card {
+      border: 2px solid var(--border);
+      background: #FAFCFA;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .role-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .role-card.active {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.12);
+    }
+
+    .role-icon {
+      font-size: 1.5rem;
+    }
+
+    .role-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .role-desc {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Botão Google */
+    .btn-google {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #DADCE0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #3C4043;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .btn-google:hover {
+      background: #F8F9FA;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      border-color: #D2E3FC;
+    }
+
+    .google-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Divisor */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: #8C9E92;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .divider span {
+      padding: 0 12px;
+    }
+
+    /* Formulário */
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+      background: #FFF;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.15);
+    }
+
+    .form-input.is-invalid {
+      border-color: var(--danger) !important;
+      background-color: #FFF9F9;
+    }
+
+    .form-input.is-valid {
+      border-color: var(--success) !important;
+    }
+
+    .btn-toggle-eye {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-size: 16px;
+      color: #718096;
+      padding: 4px;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      font-weight: 600;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Medidor de Força de Senha */
+    .strength-meter {
+      margin-top: 8px;
+    }
+
+    .strength-bars {
+      display: flex;
+      gap: 4px;
+      height: 6px;
+      margin-bottom: 6px;
+    }
+
+    .strength-bar-seg {
+      flex: 1;
+      height: 100%;
+      background: #E2E8F0;
+      border-radius: 3px;
+      transition: background 0.3s ease;
+    }
+
+    .strength-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Checklist de Requisitos de Senha */
+    .pass-checklist {
+      background: #F7FAF8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      display: grid;
+      gap: 5px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #718096;
+      transition: color 0.2s;
+    }
+
+    .check-item.valid {
+      color: #2F855A;
+      font-weight: 600;
+    }
+
+    .check-icon {
+      font-size: 11px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.2);
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      background: #A0AEC0;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Alternador de Modo (Login / Cadastro) */
+    .mode-toggle {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .mode-toggle a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mode-toggle a:hover {
+      text-decoration: underline;
+    }
+
+    /* Atalhos Rápidos Demo */
+    .demo-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .demo-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .demo-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .bottom-nav-login {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-nav-login a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .bottom-nav-login a.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .demo-chip {
+      background: #F0F4F1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .demo-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .footer-links {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #1B4332;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="top-leaf-decor"></div>
+
+    <div class="brand-header">
+      <div class="logo-badge">🌿</div>
+      <h1 class="brand-title">RAIZ Marketplace</h1>
+      <p class="brand-subtitle" id="portalSub">Acesso seguro ao ecossistema botânico</p>
+    </div>
+
+    <!-- Alerta amigável para erros vindos do Google OAuth -->
+    <div id="oauthAlert" class="oauth-alert">
+      <strong>⚠️ Aviso de Autenticação do Google:</strong>
+      <span id="oauthAlertMsg"></span>
+      <div style="margin-top:8px">
+        <button onclick="quickDemoLogin(currentRole)" style="background:#C53030;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">
+          ⚡ Entrar com Demo Instantâneo
+        </button>
+      </div>
+    </div>
+
+    <!-- Seletor de Perfil / Papel (Role) -->
+    <div class="role-section-label">
+      <span>Como você deseja entrar?</span>
+      <span id="roleBadge" style="color:var(--primary);font-weight:800">🪴 Cliente</span>
+    </div>
+
+    <div class="role-selector">
+      <div class="role-card active" onclick="selectRole('cliente', this)">
+        <span class="role-icon">🪴</span>
+        <span class="role-title">Cliente (UC)</span>
+        <span class="role-desc">Comprar</span>
+      </div>
+      <div class="role-card" onclick="selectRole('vendedor', this)">
+        <span class="role-icon">🏪</span>
+        <span class="role-title">Produtor (UP)</span>
+        <span class="role-desc">Flora Verde</span>
+      </div>
+      <div class="role-card" onclick="selectRole('entregador', this)">
+        <span class="role-icon">🛵</span>
+        <span class="role-title">Entregador (UE)</span>
+        <span class="role-desc">Rotas e Pix</span>
+      </div>
+      <div class="role-card" onclick="selectRole('admin', this)">
+        <span class="role-icon">🛡️</span>
+        <span class="role-title">Admin (UA)</span>
+        <span class="role-desc">Governança</span>
+      </div>
+    </div>
+
+    <!-- Botão Oficial: Entrar com o Google -->
+    <button class="btn-google" id="btnGoogle" onclick="handleGoogleLogin()">
+      <svg class="google-icon" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24Z"/>
+        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"/>
+      </svg>
+      <span id="googleBtnText">Continuar com o Google como Cliente</span>
+    </button>
+
+    <div class="divider">
+      <span>ou com e-mail e senha</span>
+    </div>
+
+    <!-- Formulário com Validação Completa de E-mail, Senha Segura e Telefone -->
+    <form id="authForm" novalidate onsubmit="handleFormSubmit(event)">
+      
+      <!-- Campos adicionais de Cadastro -->
+      <div id="registerFields" style="display:none">
+        <div class="form-group">
+          <label class="form-label" for="inputNome">Nome Completo</label>
+          <div class="input-wrapper">
+            <input type="text" id="inputNome" class="form-input" placeholder="Ex: Ana Beatriz Silva" autocomplete="name" />
+          </div>
+          <div class="field-error" id="nomeError">Por favor, informe seu nome completo (mínimo 3 letras).</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputTelefone">
+            <span>Telefone / WhatsApp</span>
+            <span style="font-weight:400;font-size:0.75rem;color:var(--muted)">DDD + Número</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="tel" id="inputTelefone" class="form-input" placeholder="(65) 99654-3210" maxlength="15" autocomplete="tel" />
+          </div>
+          <div class="field-hint">Máscara automática: (XX) 9XXXX-XXXX</div>
+          <div class="field-error" id="telError">Informe um telefone celular válido com DDD (ex: (65) 99654-3210).</div>
+        </div>
+      </div>
+
+      <!-- Campo de E-mail com Validação e Sanitização -->
+      <div class="form-group">
+        <label class="form-label" for="inputEmail">E-mail</label>
+        <div class="input-wrapper">
+          <input type="email" id="inputEmail" class="form-input" required placeholder="seu.email@exemplo.com" autocomplete="email" />
+        </div>
+        <div class="field-error" id="emailError">Informe um e-mail válido (ex: seu.nome@dominio.com).</div>
+      </div>
+
+      <!-- Campo de Senha com Medidor de Segurança -->
+      <div class="form-group">
+        <label class="form-label" for="inputSenha">
+          <span>Senha</span>
+          <span id="passReqLabel" style="font-weight:400;font-size:0.75rem;color:var(--muted)">Mínimo 8 caracteres</span>
+        </label>
+        <div class="input-wrapper">
+          <input type="password" id="inputSenha" class="form-input" required placeholder="Digite sua senha" autocomplete="current-password" />
+          <button type="button" class="btn-toggle-eye" onclick="togglePassVisibility('inputSenha', this)" title="Ver senha">👁️</button>
+        </div>
+
+        <!-- Barra de Força da Senha (ativa no cadastro) -->
+        <div id="strengthMeterBox" class="strength-meter" style="display:none">
+          <div class="strength-bars">
+            <div id="seg1" class="strength-bar-seg"></div>
+            <div id="seg2" class="strength-bar-seg"></div>
+            <div id="seg3" class="strength-bar-seg"></div>
+            <div id="seg4" class="strength-bar-seg"></div>
+          </div>
+          <div class="strength-label">
+            <span>Segurança da Senha:</span>
+            <span id="strengthText" style="color:var(--danger)">Muito Fraca</span>
+          </div>
+
+          <!-- Checklist dos Requisitos de Segurança -->
+          <div class="pass-checklist">
+            <div class="check-item" id="reqLen"><span class="check-icon">○</span> Mínimo de 8 caracteres</div>
+            <div class="check-item" id="reqCase"><span class="check-icon">○</span> Letras maiúsculas (A-Z) e minúsculas (a-z)</div>
+            <div class="check-item" id="reqNum"><span class="check-icon">○</span> Pelo menos um número (0-9)</div>
+            <div class="check-item" id="reqSpec"><span class="check-icon">○</span> Pelo menos um caractere especial (!@#$%...)</div>
+          </div>
+        </div>
+
+        <div class="field-error" id="senhaError">A senha deve atender a todos os critérios de segurança acima.</div>
+      </div>
+
+      <!-- Confirmação de Senha (ativa no cadastro) -->
+      <div id="confirmPassGroup" class="form-group" style="display:none">
+        <label class="form-label" for="inputConfirmSenha">Confirmar Senha</label>
+        <div class="input-wrapper">
+          <input type="password" id="inputConfirmSenha" class="form-input" placeholder="Digite a senha novamente" autocomplete="new-password" />
+          <button type="button" class="btn-toggle-eye" onclick="togglePassVisibility('inputConfirmSenha', this)" title="Ver senha">👁️</button>
+        </div>
+        <div class="field-error" id="confirmSenhaError">As senhas não coincidem. Digite exatamente a mesma senha.</div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        Entrar na Plataforma
+      </button>
+    </form>
+
+    <div class="mode-toggle">
+      <span id="toggleText">Ainda não tem uma conta?</span>
+      <a onclick="toggleAuthMode()" id="toggleLink">Cadastre-se</a>
+    </div>
+
+    <!-- Atalhos Rápidos Demo (1 Clique para Teste Acadêmico) -->
+    <div class="demo-box">
+      <div class="demo-title">⚡ Acesso Rápido de Demonstração (1 Clique)</div>
+      <div class="demo-chips">
+        <div class="demo-chip" onclick="quickDemoLogin('cliente')">
+          🪴 Ana Beatriz<br><span style="font-size:0.68rem;color:#52B788">Cliente (UC)</span>
+        </div>
+        <div class="demo-chip" onclick="quickDemoLogin('vendedor')">
+          🏪 Flora Verde<br><span style="font-size:0.68rem;color:#C85A32">Produtor (UP)</span>
+        </div>
+        <div class="demo-chip" onclick="quickDemoLogin('entregador')">
+          🛵 Lucas<br><span style="font-size:0.68rem;color:#0288D1">Entregador (UE)</span>
+        </div>
+        <div class="demo-chip" onclick="quickDemoLogin('admin')">
+          🛡️ Helena<br><span style="font-size:0.68rem;color:#5E35B1">Admin (UA)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">← Voltar ao Portal Central Mobile</a>
+    </div>
+  </div>
+
+  <nav class="bottom-nav-login">
+    <a href="index.html"><span>🏠</span><span>Hub</span></a>
+    <a href="login.html" class="active"><span>🔐</span><span>Login</span></a>
+    <a href="cliente/index.html"><span>🪴</span><span>Cliente</span></a>
+    <a href="vendedor/index.html"><span>🏪</span><span>Produtor</span></a>
+    <a href="admin/index.html"><span>🛡️</span><span>Admin</span></a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Scripts de Conexão com Supabase, API REST e Auth -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-backend.js"></script>
+  <script src="config/persistencia-config.js"></script>
+  <script src="config/supabase-client.js"></script>
+
+  <script>
+    let currentRole = 'cliente';
+    let isRegisterMode = false;
+
+    // Elementos do DOM
+    const emailInput = document.getElementById('inputEmail');
+    const senhaInput = document.getElementById('inputSenha');
+    const confirmInput = document.getElementById('inputConfirmSenha');
+    const nomeInput = document.getElementById('inputNome');
+    const telInput = document.getElementById('inputTelefone');
+
+    // Inicialização ao Carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.RaizDB && window.RaizDB.renderDbStatusUI) {
+        window.RaizDB.renderDbStatusUI('Login Mobile');
+      }
+      // 1. Detecta parâmetro de query ?role= na URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryRole = urlParams.get('role');
+      if (queryRole && ['cliente', 'vendedor', 'entregador', 'admin'].includes(queryRole)) {
+        const cards = document.querySelectorAll('.role-card');
+        const roleIndex = { cliente: 0, vendedor: 1, entregador: 2, admin: 3 }[queryRole];
+        if (cards[roleIndex]) selectRole(queryRole, cards[roleIndex]);
+      }
+
+      // 2. Detecta e trata mensagens de erro do Google OAuth na URL
+      checkOAuthCallbackErrors();
+
+      // 3. Configura listeners de validação em tempo real
+      setupValidationListeners();
+    });
+
+    // Trata mensagens de erro ou sucesso no retorno do Google OAuth
+    function checkOAuthCallbackErrors() {
+      const hash = window.location.hash.substring(1);
+      const search = window.location.search.substring(1);
+      const params = new URLSearchParams(hash || search);
+
+      const error = params.get('error');
+      const errorDesc = params.get('error_description') || params.get('error_code');
+
+      if (error || errorDesc) {
+        const alertBox = document.getElementById('oauthAlert');
+        const alertMsg = document.getElementById('oauthAlertMsg');
+        alertBox.style.display = 'block';
+
+        if (error === 'unsupported_provider' || String(errorDesc).includes('provider')) {
+          alertMsg.innerHTML = `O provedor Google ainda não foi ativado no seu projeto Supabase.<br>Acesse <strong>Authentication ➔ Providers ➔ Google</strong> no painel para habilitá-lo, ou use o <strong>Acesso Rápido Demo</strong> abaixo para testar sem travar.`;
+        } else if (error === 'redirect_uri_mismatch' || String(errorDesc).includes('redirect')) {
+          alertMsg.innerHTML = `A URL de retorno <code>${window.location.origin}</code> precisa ser autorizada no Supabase em <strong>Authentication ➔ URL Configuration ➔ Redirect URLs</strong>.`;
+        } else {
+          alertMsg.innerHTML = `Mensagem do servidor: <em>${decodeURIComponent(errorDesc || error).replaceAll('+', ' ')}</em>.`;
+        }
+        return;
+      }
+
+      // Se retornou com access_token (Login bem-sucedido via OAuth)
+      if (window.location.hash.includes('access_token=') || window.location.search.includes('code=')) {
+        showToast('Login com Google concluído com sucesso!');
+        setTimeout(async () => {
+          let role = currentRole;
+          if (window.RaizDB) {
+            const client = window.RaizDB.getClient();
+            if (client) {
+              try {
+                const { data } = await client.auth.getSession();
+                if (data && data.session && data.session.user) {
+                  role = data.session.user.user_metadata?.role || role;
+                }
+              } catch(e) {}
+            }
+          }
+          window.location.href = `${role}/index.html`;
+        }, 800);
+      }
+    }
+
+    // Seletor de Papéis
+    function selectRole(role, cardElement) {
+      currentRole = role;
+      document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+      if (cardElement) cardElement.classList.add('active');
+
+      const labels = {
+        cliente: '🪴 Cliente (UC)',
+        vendedor: '🏪 Produtor (UP)',
+        entregador: '🛵 Entregador (UE)',
+        admin: '🛡️ Admin (UA)'
+      };
+
+      const btnLabels = {
+        cliente: 'Continuar com o Google como Cliente (UC)',
+        vendedor: 'Continuar com o Google como Produtor (UP)',
+        entregador: 'Continuar com o Google como Entregador (UE)',
+        admin: 'Continuar com o Google como Administrador (UA)'
+      };
+
+      document.getElementById('roleBadge').textContent = labels[role];
+      document.getElementById('googleBtnText').textContent = btnLabels[role];
+    }
+
+    // Alternar entre Login e Cadastro
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      const regFields = document.getElementById('registerFields');
+      const confirmGroup = document.getElementById('confirmPassGroup');
+      const strengthBox = document.getElementById('strengthMeterBox');
+      const submitBtn = document.getElementById('btnSubmit');
+      const toggleText = document.getElementById('toggleText');
+      const toggleLink = document.getElementById('toggleLink');
+      const passReqLabel = document.getElementById('passReqLabel');
+
+      clearAllErrors();
+
+      if (isRegisterMode) {
+        regFields.style.display = 'block';
+        confirmGroup.style.display = 'block';
+        strengthBox.style.display = 'block';
+        passReqLabel.textContent = 'Senha Forte Obrigatória';
+        submitBtn.textContent = 'Criar Minha Conta no RAIZ';
+        toggleText.textContent = 'Já possui uma conta cadastrada?';
+        toggleLink.textContent = 'Fazer Login';
+        validatePasswordStrength(senhaInput.value);
+      } else {
+        regFields.style.display = 'none';
+        confirmGroup.style.display = 'none';
+        strengthBox.style.display = 'none';
+        passReqLabel.textContent = 'Mínimo 8 caracteres';
+        submitBtn.textContent = 'Entrar na Plataforma';
+        toggleText.textContent = 'Ainda não tem uma conta?';
+        toggleLink.textContent = 'Cadastre-se';
+      }
+    }
+
+    // Olho Mostrar / Ocultar Senha
+    function togglePassVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    // ==========================================
+    // MÁSCARA E VALIDAÇÕES EM TEMPO REAL
+    // ==========================================
+
+    function setupValidationListeners() {
+      // 1. Validação de E-mail
+      emailInput.addEventListener('input', () => {
+        validateEmailField();
+      });
+
+      emailInput.addEventListener('blur', () => {
+        validateEmailField(true);
+      });
+
+      // 2. Máscara de Telefone Brasileira
+      telInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 11) v = v.substring(0, 11);
+
+        if (v.length > 10) {
+          v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+        } else if (v.length > 6) {
+          v = v.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+        } else if (v.length > 2) {
+          v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+        } else if (v.length > 0) {
+          v = v.replace(/^(\d{0,2})$/, '($1');
+        }
+        e.target.value = v;
+        validatePhoneField();
+      });
+
+      // 3. Força da Senha
+      senhaInput.addEventListener('input', () => {
+        if (isRegisterMode) {
+          validatePasswordStrength(senhaInput.value);
+          validatePasswordMatch();
+        } else {
+          document.getElementById('senhaError').style.display = 'none';
+          senhaInput.classList.remove('is-invalid');
+        }
+      });
+
+      // 4. Confirmação de Senha
+      confirmInput.addEventListener('input', () => {
+        if (isRegisterMode) validatePasswordMatch();
+      });
+    }
+
+    function isValidEmail(email) {
+      const re = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+      return re.test(String(email).trim().toLowerCase());
+    }
+
+    function validateEmailField(isBlur = false) {
+      const email = emailInput.value.trim();
+      const errEl = document.getElementById('emailError');
+      if (!email) {
+        if (isBlur) {
+          showError(emailInput, errEl, 'O e-mail é obrigatório.');
+          return false;
+        }
+        clearField(emailInput, errEl);
+        return false;
+      }
+      if (!isValidEmail(email)) {
+        showError(emailInput, errEl, 'Informe um e-mail válido (ex: seu.nome@gmail.com).');
+        return false;
+      }
+      showSuccess(emailInput, errEl);
+      return true;
+    }
+
+    function validatePhoneField(isBlur = false) {
+      if (!isRegisterMode) return true;
+      const raw = telInput.value.replace(/\D/g, '');
+      const errEl = document.getElementById('telError');
+
+      if (!raw) {
+        if (isBlur) {
+          showError(telInput, errEl, 'O telefone para contato é obrigatório.');
+          return false;
+        }
+        clearField(telInput, errEl);
+        return false;
+      }
+
+      const ddd = parseInt(raw.substring(0, 2), 10);
+      const validDdd = ddd >= 11 && ddd <= 99;
+
+      if (!validDdd || raw.length < 10) {
+        showError(telInput, errEl, 'Informe um telefone completo com DDD válido (ex: (65) 99654-3210).');
+        return false;
+      }
+
+      showSuccess(telInput, errEl);
+      return true;
+    }
+
+    function validatePasswordStrength(pwd) {
+      const hasLength = pwd.length >= 8;
+      const hasCase = /[A-Z]/.test(pwd) && /[a-z]/.test(pwd);
+      const hasNum = /[0-9]/.test(pwd);
+      const hasSpec = /[!@#$%^&*()_+\-=\[\]{}|;:,.<>?~`\\/]/.test(pwd);
+
+      updateChecklist('reqLen', hasLength);
+      updateChecklist('reqCase', hasCase);
+      updateChecklist('reqNum', hasNum);
+      updateChecklist('reqSpec', hasSpec);
+
+      const score = [hasLength, hasCase, hasNum, hasSpec].filter(Boolean).length;
+      updateStrengthBars(score);
+
+      const errEl = document.getElementById('senhaError');
+      if (score < 4 && pwd.length > 0) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'A senha precisa atender a todos os 4 requisitos de segurança.';
+        senhaInput.classList.add('is-invalid');
+        senhaInput.classList.remove('is-valid');
+        return false;
+      } else if (score === 4) {
+        errEl.style.display = 'none';
+        senhaInput.classList.remove('is-invalid');
+        senhaInput.classList.add('is-valid');
+        return true;
+      }
+      return false;
+    }
+
+    function updateChecklist(id, isValid) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('valid', isValid);
+      const icon = el.querySelector('.check-icon');
+      if (icon) icon.textContent = isValid ? '✓' : '○';
+    }
+
+    function updateStrengthBars(score) {
+      const colors = ['#E53E3E', '#DD6B20', '#D69E2E', '#38A169'];
+      const texts = ['Muito Fraca', 'Fraca', 'Média', 'Forte e Segura ✨'];
+
+      for (let i = 1; i <= 4; i++) {
+        const seg = document.getElementById('seg' + i);
+        if (seg) {
+          seg.style.background = i <= score ? colors[score - 1] : '#E2E8F0';
+        }
+      }
+
+      const txtEl = document.getElementById('strengthText');
+      if (txtEl) {
+        txtEl.textContent = texts[Math.max(0, score - 1)] || 'Muito Fraca';
+        txtEl.style.color = colors[Math.max(0, score - 1)] || '#E53E3E';
+      }
+    }
+
+    function validatePasswordMatch() {
+      const p1 = senhaInput.value;
+      const p2 = confirmInput.value;
+      const errEl = document.getElementById('confirmSenhaError');
+
+      if (!p2) {
+        clearField(confirmInput, errEl);
+        return false;
+      }
+      if (p1 !== p2) {
+        showError(confirmInput, errEl, 'As senhas não coincidem. Digite exatamente a mesma senha.');
+        return false;
+      }
+      showSuccess(confirmInput, errEl);
+      return true;
+    }
+
+    function showError(input, errEl, msg) {
+      input.classList.add('is-invalid');
+      input.classList.remove('is-valid');
+      if (errEl) {
+        errEl.style.display = 'block';
+        errEl.textContent = msg;
+      }
+    }
+
+    function showSuccess(input, errEl) {
+      input.classList.remove('is-invalid');
+      input.classList.add('is-valid');
+      if (errEl) errEl.style.display = 'none';
+    }
+
+    function clearField(input, errEl) {
+      input.classList.remove('is-invalid');
+      input.classList.remove('is-valid');
+      if (errEl) errEl.style.display = 'none';
+    }
+
+    function clearAllErrors() {
+      document.querySelectorAll('.form-input').forEach(i => i.classList.remove('is-invalid', 'is-valid'));
+      document.querySelectorAll('.field-error').forEach(e => e.style.display = 'none');
+    }
+
+    // ==========================================
+    // ENVIO DO FORMULÁRIO COM TRATAMENTO DE RATE LIMIT
+    // ==========================================
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const senha = senhaInput.value;
+      const nome = nomeInput.value.trim();
+      const telefone = telInput.value.trim();
+
+      if (!validateEmailField(true)) {
+        emailInput.focus();
+        return;
+      }
+
+      if (isRegisterMode) {
+        if (nome.length < 3) {
+          showError(nomeInput, document.getElementById('nomeError'), 'Por favor, informe seu nome completo.');
+          nomeInput.focus();
+          return;
+        }
+
+        if (!validatePhoneField(true)) {
+          telInput.focus();
+          return;
+        }
+
+        const passOk = validatePasswordStrength(senha);
+        if (!passOk) {
+          senhaInput.focus();
+          showToast('A senha precisa cumprir todos os critérios de segurança.');
+          return;
+        }
+
+        if (!validatePasswordMatch()) {
+          confirmInput.focus();
+          return;
+        }
+
+        const submitBtn = document.getElementById('btnSubmit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Criando sua conta segura...';
+        showToast('Registrando conta no banco...');
+
+        const res = await window.RaizDB.auth.signUpWithEmail(email, senha, {
+          nome,
+          role: currentRole,
+          telefone
+        });
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Criar Minha Conta no RAIZ';
+
+        if (res.recoveredByLogin) {
+          showToast('Conta identificada e conectada com sucesso!');
+          setTimeout(() => {
+            window.location.href = `${currentRole}/index.html`;
+          }, 800);
+          return;
+        }
+
+        if (res.error) {
+          if (res.error.isRateLimit || (res.error.message && res.error.message.toLowerCase().includes('rate limit'))) {
+            showRateLimitModal(email, nome, currentRole, telefone, senha);
+            return;
+          }
+          alert('Erro ao cadastrar conta: ' + res.error.message);
+          return;
+        }
+
+        showToast('Conta criada com sucesso! Redirecionando...');
+        setTimeout(() => {
+          window.location.href = `${currentRole}/index.html`;
+        }, 800);
+
+      } else {
+        if (!senha) {
+          showError(senhaInput, document.getElementById('senhaError'), 'Informe sua senha.');
+          senhaInput.focus();
+          return;
+        }
+
+        const submitBtn = document.getElementById('btnSubmit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Autenticando...';
+        showToast('Validando credenciais...');
+
+        // Tenta autenticar via API REST primeiro se disponível
+        if (window.RaizAPI) {
+          try {
+            const apiRes = await window.RaizAPI.auth.login(email, senha);
+            if (apiRes && apiRes.user) {
+              if (window.RaizDB && window.RaizDB.auth) {
+                window.RaizDB.auth.setCurrentUser(apiRes.user);
+              }
+              const targetRole = apiRes.user.role || currentRole;
+              showToast('Login REST autenticado com sucesso!');
+              setTimeout(() => {
+                window.location.href = `${targetRole}/index.html`;
+              }, 600);
+              return;
+            }
+          } catch (apiErr) {
+            if (apiErr.status === 401) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Entrar na Plataforma';
+              showError(senhaInput, document.getElementById('senhaError'), 'Credenciais inválidas (HTTP 401): E-mail ou senha incorretos.');
+              showToast('Acesso negado: Senha incorreta.');
+              return;
+            }
+          }
+        }
+
+        const res = await window.RaizDB.auth.signInWithEmail(email, senha);
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar na Plataforma';
+
+        if (res.error) {
+          alert('Falha no login: ' + res.error.message + '\n\nVerifique seu e-mail e senha.');
+          return;
+        }
+
+        const resolvedRole = res.data?.user?.role || currentRole;
+        showToast('Login realizado com sucesso!');
+        setTimeout(() => {
+          window.location.href = `${resolvedRole}/index.html`;
+        }, 800);
+      }
+    }
+
+    // Modal explicativo e inteligente quando dá Rate Limit no Supabase
+    function showRateLimitModal(email, nome, role, telefone, senha) {
+      const existing = document.getElementById('rate-limit-modal');
+      if (existing) existing.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'rate-limit-modal';
+      modal.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(4px);
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: Inter, system-ui, sans-serif;
+      `;
+
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:22px;max-width:500px;width:100%;padding:26px;box-shadow:0 20px 45px rgba(0,0,0,0.25);position:relative">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:24px">📧</span>
+              <h3 style="margin:0;font-size:18px;color:#1A261E">Limite de Envio de E-mails (Supabase)</h3>
+            </div>
+            <button onclick="document.getElementById('rate-limit-modal').remove()" style="border:0;background:transparent;font-size:22px;cursor:pointer;color:#888">&times;</button>
+          </div>
+
+          <p style="font-size:13px;color:#4A5568;line-height:1.5;margin-bottom:14px">
+            O plano gratuito do Supabase limita o envio automático de confirmação para <strong>3 a 4 e-mails por hora</strong> (motivo do aviso <code>email rate limit exceeded</code>).
+          </p>
+
+          <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:#166534;line-height:1.45">
+            <strong>💡 Como resolver de forma definitiva no Supabase (2 cliques):</strong><br>
+            1. Acesse o painel do Supabase ➔ <strong>Authentication</strong> ➔ <strong>Providers</strong> ➔ <strong>Email</strong>.<br>
+            2. Desmarque a caixinha <strong>"Confirm email"</strong> e clique em <strong>Save</strong>.<br>
+            <em>Isso permite cadastros instantâneos e sem limites!</em>
+          </div>
+
+          <div style="display:grid;gap:10px">
+            <button id="btnContinueLocal" style="padding:12px 16px;background:#1B4332;color:#fff;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer">
+              ⚡ Entrar com este Usuário Agora (Modo Demonstração)
+            </button>
+            <button id="btnTryDirectLogin" style="padding:10px 16px;background:#F7FAFC;color:#2D3748;border:1px solid #CBD5E0;border-radius:10px;font-weight:600;font-size:12px;cursor:pointer">
+              Tentar Entrar com E-mail e Senha Digitados
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      document.getElementById('btnContinueLocal').onclick = () => {
+        const demoUser = {
+          id: 'user_' + Date.now(),
+          email: email,
+          nome: nome || email.split('@')[0],
+          role: role,
+          telefone: telefone,
+          avatar_url: ''
+        };
+        window.RaizDB.auth.setCurrentUser(demoUser);
+        modal.remove();
+        showToast(`Entrando como ${demoUser.nome}...`);
+        setTimeout(() => {
+          window.location.href = `${role}/index.html`;
+        }, 600);
+      };
+
+      document.getElementById('btnTryDirectLogin').onclick = async () => {
+        modal.remove();
+        showToast('Tentando autenticar...');
+        const res = await window.RaizDB.auth.signInWithEmail(email, senha);
+        if (res.data && res.data.user) {
+          showToast('Login realizado com sucesso!');
+          setTimeout(() => {
+            window.location.href = `${role}/index.html`;
+          }, 700);
+        } else {
+          alert('Não foi possível entrar diretamente. Se você desmarcar "Confirm email" no Supabase, funcionará imediatamente!');
+        }
+      };
+    }
+
+    // Google Login
+    async function handleGoogleLogin() {
+      // Se aberto diretamente via arquivo local (file:///), Google OAuth não suporta redirecionamento direto
+      if (window.location.protocol === 'file:') {
+        showFileProtocolModal(currentRole);
+        return;
+      }
+
+      showToast(`Iniciando Google OAuth (${currentRole})...`);
+
+      const rootUrl = window.location.origin + window.location.pathname.replace(/\/login\.html$/, '');
+      const redirectTarget = `${rootUrl}/${currentRole}/index.html`;
+
+      if (window.RaizDB && window.RaizDB.auth) {
+        const res = await window.RaizDB.auth.signInWithGoogle(currentRole, redirectTarget);
+
+        if (res.isMock) {
+          showToast('Login Google Demo conectado!');
+          setTimeout(() => {
+            window.location.href = `${currentRole}/index.html`;
+          }, 800);
+          return;
+        }
+
+        if (res.error) {
+          const alertBox = document.getElementById('oauthAlert');
+          const alertMsg = document.getElementById('oauthAlertMsg');
+          alertBox.style.display = 'block';
+          alertMsg.innerHTML = `
+            <strong>Não foi possível conectar com o Google:</strong> ${res.error.message}.<br><br>
+            <strong>Causa comum:</strong> O provedor Google ainda não foi configurado no painel do Supabase com o Client ID do Google Cloud.<br>
+            Você pode cadastrar uma conta com <strong>E-mail e Senha</strong> logo abaixo ou usar o <strong>Acesso Rápido Demo</strong>.
+          `;
+          showToast('Aviso: Verifique o Google Provider no Supabase.');
+        }
+      } else {
+        quickDemoLogin(currentRole);
+      }
+    }
+
+    // Modal explicativo quando tentar logar com Google direto por file:///
+    function showFileProtocolModal(role) {
+      const existing = document.getElementById('file-protocol-modal');
+      if (existing) existing.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'file-protocol-modal';
+      modal.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(4px);
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: Inter, system-ui, sans-serif;
+      `;
+
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:22px;max-width:520px;width:100%;padding:26px;box-shadow:0 24px 48px rgba(0,0,0,0.25);position:relative">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:26px">🌐</span>
+              <h3 style="margin:0;font-size:18px;color:#1A261E">Servidor Local Necessário</h3>
+            </div>
+            <button onclick="this.closest('#file-protocol-modal').remove()" style="border:0;background:transparent;font-size:22px;cursor:pointer;color:#888">&times;</button>
+          </div>
+          
+          <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#4A5568">
+            Você abriu o arquivo direto pelo explorador do Windows (<code>file:///</code>). Por segurança, a Google e o Supabase exigem que o retorno seja para um endereço local como <strong><code>http://localhost:3000</code></strong>.
+          </p>
+
+          <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:14px;margin-bottom:18px;font-size:13px;color:#166534;line-height:1.5">
+            <strong>🚀 Como rodar o Google Real em 2 cliques:</strong><br>
+            Abra a pasta do projeto e dê dois cliques no arquivo:<br>
+            <code style="background:#DCFCE7;padding:3px 8px;border-radius:6px;font-weight:700;display:inline-block;margin-top:6px;color:#14532D">▶ INICIAR_SERVIDOR_LOCAL.bat</code><br>
+            <span style="font-size:11px;color:#2D6A4F;margin-top:4px;display:block">Ele inicia o servidor na porta 3000 e abre a tela de login já pronta para o Google!</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button id="btnFileProtoDemo" style="padding:12px;background:#1B4332;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+              ⚡ Entrar com Demo Google (Sem Servidor)
+            </button>
+            <button id="btnFileProtoEmail" style="padding:12px;background:#F7FAFC;border:1px solid #CBD5E0;color:#2D3748;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer">
+              ✍️ Usar Formulário de E-mail e Senha
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+      document.getElementById('btnFileProtoDemo').onclick = () => {
+        modal.remove();
+        quickDemoLogin(role);
+      };
+      document.getElementById('btnFileProtoEmail').onclick = () => {
+        modal.remove();
+        emailInput.focus();
+      };
+    }
+
+    // Acesso Rápido Demo (1 Clique)
+    function quickDemoLogin(role) {
+      if (window.RaizDB && window.RaizDB.auth) {
+        const user = window.RaizDB.auth.mockLogin(role);
+        showToast(`Entrando como ${user.nome} (${role})...`);
+        setTimeout(() => {
+          window.location.href = `${role}/index.html`;
+        }, 600);
+      } else {
+        window.location.href = `${role}/index.html`;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>

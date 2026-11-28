@@ -1,0 +1,6 @@
+PARA O NOVO MODULO DADOS / CRUD V6:
+Execute somente: 05_PERSISTENCIA_SEGURA_SUPABASE.sql
+
+Os scripts 00_SETUP_COMPLETO_ECOSSISTEMA.sql e 04_auth_e_permissoes.sql
+sao legados e devem ser auditados antes de uso em um Supabase publico.
+O script 05 cria tabelas INCREMENTAIS separadas e politicas RLS.

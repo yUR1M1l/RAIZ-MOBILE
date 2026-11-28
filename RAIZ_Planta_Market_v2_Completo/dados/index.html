@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#1b4332" />
+<title>RAIZ | Cadastro e Persistência</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header><div><a class="brand" href="../index.html">RAIZ <small>Marketplace</small></a><h1>Cadastros e persistência</h1><p>Produtos, usuários e sincronização</p></div><div id="status" role="status" class="status">Iniciando…</div></header>
+<main>
+<section class="card" aria-labelledby="auth-heading">
+<h2 id="auth-heading">Conta de usuário</h2>
+<p id="session-text" class="muted">Carregando autenticação…</p>
+<form id="auth-form">
+<div class="grid"><label>Nome<input name="nome" placeholder="Seu nome" autocomplete="name" minlength="2" /></label><label>E-mail<input name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required /></label><label>Senha<input name="senha" type="password" minlength="6" autocomplete="current-password" required /></label></div>
+<div class="actions"><button type="submit" name="acao" value="entrar">Entrar</button><button type="submit" class="outline" name="acao" value="cadastrar">Criar conta</button><button type="button" id="logout" class="quiet">Sair</button></div>
+</form>
+<div id="auth-message" role="status" class="message"></div>
+</section>
+<section class="card" aria-labelledby="perfil-heading"><div class="split"><h2 id="perfil-heading">Meu perfil (CRUD)</h2><span class="small muted">O e-mail pertence ao Supabase Auth</span></div>
+<form id="profile-form"><div class="grid"><label>Nome<input id="profile-name" required minlength="2" placeholder="Nome completo" /></label><label>Telefone<input id="profile-phone" placeholder="(65) 99999-9999" /></label></div><div class="actions"><button type="submit">Salvar perfil</button><button type="button" id="delete-profile" class="danger">Excluir meu perfil</button></div></form><p class="muted small">A exclusão remove apenas o registro de perfil, não a conta de autenticação.</p></section>
+<section class="card" aria-labelledby="prod-heading"><div class="split"><h2 id="prod-heading">Cadastro de produtos</h2><span class="small muted">Registros criados/editados offline serão enviados ao reconectar e autenticar</span></div>
+<form id="product-form"><input type="hidden" id="product-id" /><div class="grid"><label>Nome do produto<input id="product-name" required minlength="2" maxlength="200" placeholder="Ex.: Suculenta" /></label><label>Categoria<select id="product-category"><option value="plantas">Plantas</option><option value="vasos">Vasos</option><option value="insumos">Insumos</option><option value="ferramentas">Ferramentas</option></select></label><label>Preço (R$)<input id="product-price" type="number" required min="0" max="999999" step="0.01" /></label><label>Estoque<input id="product-stock" type="number" required min="0" max="999999" step="1" /></label></div><label>Descrição<textarea id="product-desc" rows="2" maxlength="4000" placeholder="Cuidados, espécie e características"></textarea></label><label class="checkbox"><input type="checkbox" id="product-active" checked /> Produto disponível para venda</label>
+<div class="actions"><button type="submit" id="save-product">Salvar produto</button><button class="outline" type="button" id="reset-product">Limpar formulário</button></div></form></section>
+<section class="card" aria-labelledby="list-heading"><div class="split"><div><h2 id="list-heading">Produtos cadastrados</h2><p class="muted small" id="result-info"></p></div><button id="sync" type="button" class="outline">Sincronizar agora</button></div>
+<div class="grid search"><label>Pesquisar nome ou descrição<input id="search" type="search" placeholder="Buscar produto…" /></label><label>Filtrar categoria<select id="filter-category"><option value="">Todas</option><option value="plantas">Plantas</option><option value="vasos">Vasos</option><option value="insumos">Insumos</option><option value="ferramentas">Ferramentas</option></select></label></div>
+<div id="loading" role="status" class="message" hidden>Carregando dados…</div>
+<div id="product-list" class="cards"></div><p id="empty" class="muted" hidden>Nenhum produto encontrado.</p></section>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<p class="muted note">Persistência offline neste painel: IndexedDB do navegador. Nos aplicativos Android: SQLite. O backend original mantém SQLite próprio. A sincronização deste painel utiliza as tabelas <code>raiz_perfis</code> e <code>raiz_produtos</code> protegidas por RLS. Sem executar o SQL em seu projeto Supabase, somente a camada local funcionará.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../config/persistencia-config.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

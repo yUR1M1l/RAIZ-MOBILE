@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1B4332" />
+  <title>RAIZ Mobile v5.0 — Super-App Central do Ecossistema Botânico</title>
+  <meta name="description" content="Super-App Mobile com os 4 aplicativos integrados (Cliente UC, Produtor UP, Entregador UE e Admin UA) do RAIZ Marketplace." />
+  <style>
+    :root {
+      --deep: #1B4332;
+      --green: #2D6A4F;
+      --ever: #081C15;
+      --sage: #52B788;
+      --mint: #D8F3DC;
+      --subtle: #E8F5E9;
+      --terracotta: #E07A5F;
+      --bg: #FAF6F0;
+      --card: #FFF;
+      --border: #E3DCCF;
+      --text: #1A261E;
+      --muted: #5C6F63;
+      --shadow: 0 8px 24px rgba(8,28,21,.08);
+      --radius: 18px;
+      --mobile-width: 430px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #11241B;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .mobile-shell {
+      width: 100%;
+      max-width: var(--mobile-width);
+      margin: 0 auto;
+      min-height: calc(100vh - 64px);
+      background: var(--bg);
+      box-shadow: 0 0 50px rgba(0,0,0,.45);
+      padding: 14px 14px 104px;
+      position: relative;
+    }
+    @media (max-width: 500px) {
+      html, body { background: var(--bg); }
+      .mobile-shell { max-width: 100%; box-shadow: none; }
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 950;
+      color: var(--ever);
+      text-decoration: none;
+    }
+    .logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .action-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .action-pills::-webkit-scrollbar { display: none; }
+    .hero-box {
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 60%, #40916C 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 850;
+      background: var(--mint);
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+    .hero-box h1 {
+      font-size: 1.32rem;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+      color: #fff;
+    }
+    .hero-box p {
+      color: rgba(255,255,255,.9);
+      font-size: .84rem;
+      margin: 0 0 12px;
+      max-width: 82%;
+    }
+    .hero-leaf {
+      position: absolute;
+      right: 10px;
+      bottom: -8px;
+      font-size: 4rem;
+      user-select: none;
+      opacity: .92;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .app-card.cliente { background: linear-gradient(180deg, #F9FDF9, #FFF); }
+    .app-card.vendedor { background: linear-gradient(180deg, #FFFAF7, #FFF); }
+    .app-card.entregador { background: linear-gradient(180deg, #F7FAFF, #FFF); }
+    .app-card.admin { background: linear-gradient(180deg, #F7F4FF, #FFF); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--subtle);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .app-card h2 {
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--ever);
+    }
+    .app-card p {
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.45;
+      margin: 0 0 10px;
+    }
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: .78rem;
+      color: var(--text);
+    }
+    .features-list li:before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: bold;
+    }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: .82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: .2s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--deep), var(--green));
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--deep);
+    }
+    .sync-banner {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .flutter-section {
+      margin-top: 16px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .flutter-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .flutter-card {
+      background: #F8FAF8;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .code-pill {
+      display: inline-block;
+      background: #081C15;
+      color: #74C69D;
+      font-family: monospace;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: .72rem;
+      word-break: break-all;
+    }
+    .bottom-nav-hub {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--mobile-width);
+      background: rgba(255, 255, 255, .97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, .06);
+    }
+    .bottom-nav-hub a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-size: .68rem;
+      font-weight: 750;
+      border-radius: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .bottom-nav-hub a.active {
+      background: var(--mint);
+      color: var(--deep);
+      font-weight: 850;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="header">
+      <a class="logo" href="#">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M31 51C22 37 15 28 5 18c11-2 22 1 28 9 2 4 2 9-2 24Z" fill="#2D6A4F"/>
+          <path d="M33 50c1-19 5-31 20-39 3 13 0 24-7 30-4 4-8 6-13 9Z" fill="#52B788"/>
+          <path d="M31 27v29" stroke="#1B4332" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div>RAIZ Mobile v5.0</div>
+          <div style="font-size:.68rem;font-weight:600;color:var(--muted)">Super-App Ecossistema Botânico</div>
+        </div>
+      </a>
+      <button class="btn btn-primary" onclick="window.RaizDB && window.RaizDB.showMobileConnectModal ? window.RaizDB.showMobileConnectModal() : null" style="padding:8px 11px;font-size:.76rem">
+        📲 QR Celular
+      </button>
+    </header>
+
+    <div class="action-pills">
+      <a class="btn btn-primary" href="login.html">🔐 Login Unificado</a>
+      <button class="btn btn-outline" id="btnPgHeader" onclick="window.RaizDB.showDbConfigModal('Portal Central')">🐘 PostgreSQL & API</button>
+      <a class="btn btn-outline" href="../DOCUMENTO_FINAL_CONSOLIDADO_V5.html">📄 Doc v5.0</a>
+      <button class="btn btn-outline" onclick="resetDemoData()">🔄 Resetar</button>
+    </div>
+
+    <section class="hero-box">
+      <span class="badge">📱 100% Mobile — 4 Apps Integrados (UC, UP, UE, UA)</span>
+      <h1>4 Aplicativos Mobile, Um Ecossistema Integrado.</h1>
+      <p>Toque em qualquer perfil abaixo para abrir o aplicativo mobile nativo com os mesmos dados, API REST, RBAC e sincronização em tempo real.</p>
+      <button class="btn" style="background:#fff;color:var(--deep);font-size:.78rem;padding:8px 12px" onclick="simulateFullOrder()">⚡ Simular Pedido Rápido</button>
+      <div class="hero-leaf">🪴</div>
+    </section>
+
+    <div class="grid-4">
+      <!-- Card Cliente (UC) -->
+      <article class="app-card cliente">
+        <div class="card-top">
+          <div class="app-icon">🪴</div>
+          <div>
+            <span style="font-size:.68rem;font-weight:800;color:var(--green)">PERFIL COMPRADOR • UC</span>
+            <h2>App do Cliente</h2>
+          </div>
+        </div>
+        <p>Jornada completa de compra de plantas e insumos botânicos no celular com carrinho e rastreio.</p>
+        <ul class="features-list">
+          <li>Catálogo com filtros (plantas, vasos, insumos)</li>
+          <li>Gaveta de carrinho mobile com cálculo de frete</li>
+          <li>Checkout com cartão, Pix e boleto</li>
+          <li>Acompanhamento em timeline e avaliação</li>
+          <li>Lista de favoritos e perfil do comprador</li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <a class="btn btn-primary" href="cliente/index.html" style="flex:1">📱 Abrir App UC</a>
+          <a class="btn btn-outline" href="login.html?role=cliente" title="Fazer login como cliente">🔐 Login</a>
+        </div>
+      </article>
+
+      <!-- Card Vendedor (UP) -->
+      <article class="app-card vendedor">
+        <div class="card-top">
+          <div class="app-icon" style="background:#FCE5DE">🏪</div>
+          <div>
+            <span style="font-size:.68rem;font-weight:800;color:#9A3412">PERFIL LOJISTA • UP</span>
+            <h2>App do Produtor</h2>
+          </div>
+        </div>
+        <p>Painel mobile para floriculturas, viveiros e lojistas parceiros gerenciarem vendas e catálogo.</p>
+        <ul class="features-list">
+          <li>Dashboard com métricas e faturamento mensal</li>
+          <li>CRUD completo: criar, editar, pausar e excluir</li>
+          <li>Gestão de pedidos com avanço de etapas</li>
+          <li>Configuração de perfil e horários da loja</li>
+          <li>Gráfico diário de vendas e conversão</li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <a class="btn btn-primary" href="vendedor/index.html" style="flex:1">📱 Abrir App UP</a>
+          <a class="btn btn-outline" href="login.html?role=vendedor" title="Fazer login como vendedor">🔐 Login</a>
+        </div>
+      </article>
+
+      <!-- Card Entregador (UE) -->
+      <article class="app-card entregador">
+        <div class="card-top">
+          <div class="app-icon" style="background:#DBEAFE">🛵</div>
+          <div>
+            <span style="font-size:.68rem;font-weight:800;color:#1D4ED8">PERFIL LOGÍSTICA • UE</span>
+            <h2>App do Entregador</h2>
+          </div>
+        </div>
+        <p>Aplicativo operacional mobile para entregadores parceiros com GPS, checklist botânico e Pix.</p>
+        <ul class="features-list">
+          <li>Alternância de status Online / Offline</li>
+          <li>Lista de entregas com valores e distância</li>
+          <li>Rota ativa com mapa estilizado e pins GPS</li>
+          <li>Checklist botânico de coleta e entrega segura</li>
+          <li>Carteira com extrato e solicitação de Pix</li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <a class="btn btn-primary" href="entregador/index.html" style="flex:1">📱 Abrir App UE</a>
+          <a class="btn btn-outline" href="login.html?role=entregador" title="Fazer login como entregador">🔐 Login</a>
+        </div>
+      </article>
+
+      <!-- Card Administrador (UA) -->
+      <article class="app-card admin">
+        <div class="card-top">
+          <div class="app-icon" style="background:#EDE7F6">🛡️</div>
+          <div>
+            <span style="font-size:.68rem;font-weight:800;color:#5E35B1">PERFIL GOVERNANÇA • UA</span>
+            <h2>App Admin (UA)</h2>
+          </div>
+        </div>
+        <p>Dashboard administrativo mobile com dados persistidos, governança do marketplace, disputas e RBAC.</p>
+        <ul class="features-list">
+          <li>Dashboard 360° com GMV e KPIs persistidos</li>
+          <li>CRUD completo de Usuários e Parceiros</li>
+          <li>Moderação de Catálogo e Anúncios</li>
+          <li>CRUD de Disputas e Mediação Operacional</li>
+          <li>Simulador RBAC e Auditoria (HTTP 401/403)</li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <a class="btn btn-primary" href="admin/index.html" style="flex:1">📱 Abrir App UA</a>
+          <a class="btn btn-outline" href="login.html?role=admin" title="Fazer login como administrador">🔐 Login</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Sincronização Inteligente -->
+    <div class="sync-banner">
+      <div>
+        <h3 style="margin:0 0 4px;font-size:.96rem">⚡ Integração Mobile em Tempo Real</h3>
+        <p style="margin:0;color:var(--muted);font-size:.8rem">
+          Faça um pedido no <strong>App Cliente (UC)</strong> ➔ Prepare no <strong>App Produtor (UP)</strong> ➔ Entregue no <strong>App Entregador (UE)</strong> ➔ Audite no <strong>App Admin (UA)</strong>.
+        </p>
+      </div>
+      <button class="btn btn-outline" onclick="simulateFullOrder()" style="width:100%">🚀 Simular Pedido #12050 nos 4 Apps</button>
+    </div>
+
+    <!-- Seção PostgreSQL Online -->
+    <section class="flutter-section" style="border-color:#BADEC3;background:linear-gradient(180deg,#F4FBF6,#FFF)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span style="font-size:1.8rem">🐘</span>
+        <div>
+          <h3 style="margin:0;color:var(--deep);font-size:.98rem">PostgreSQL Online & API REST</h3>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:.78rem">
+            Multi-schema com sincronização automática via Wi-Fi ou nuvem.
+          </p>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="window.RaizDB.showDbConfigModal('Portal Central')" style="width:100%">⚙️ Configurar Banco & API Mobile</button>
+
+      <div class="flutter-cards">
+        <div class="flutter-card" style="background:#FFF">
+          <strong style="color:var(--deep);font-size:.84rem">🪴 Schema `cliente`</strong>
+          <p style="margin:4px 0 6px;color:var(--muted);font-size:.76rem">Catálogo, carrinho persistente, favoritos, pedidos e avaliações.</p>
+          <div class="code-pill">database/01_schema_cliente.sql</div>
+        </div>
+        <div class="flutter-card" style="background:#FFF">
+          <strong style="color:var(--terracotta);font-size:.84rem">🏪 Schema `vendedor`</strong>
+          <p style="margin:4px 0 6px;color:var(--muted);font-size:.76rem">Flora Verde, gestão de estoque/produtos, pedidos e faturamento.</p>
+          <div class="code-pill">database/02_schema_vendedor.sql</div>
+        </div>
+        <div class="flutter-card" style="background:#FFF">
+          <strong style="color:#0288D1;font-size:.84rem">🛵 Schema `entregador` & `admin`</strong>
+          <p style="margin:4px 0 6px;color:var(--muted);font-size:.76rem">Rotas GPS, checklist botânico, Pix, disputas e auditoria RBAC.</p>
+          <div class="code-pill">database/03_schema_entregador.sql</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Flutter & APKs Android -->
+    <section class="flutter-section">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.8rem">🤖</span>
+        <div>
+          <h3 style="margin:0;font-size:.98rem">APKs Android & Código Flutter (Dart)</h3>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:.78rem">Baixe os APKs ou execute os projetos nativos em <code class="code-pill">apps_mobile/</code>.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px">
+        <a href="APKs_Android/RAIZ_Cliente.apk" download class="btn btn-outline" style="padding:8px 4px;font-size:.72rem">📥 APK UC</a>
+        <a href="APKs_Android/RAIZ_Vendedor.apk" download class="btn btn-outline" style="padding:8px 4px;font-size:.72rem">📥 APK UP</a>
+        <a href="APKs_Android/RAIZ_Entregador.apk" download class="btn btn-outline" style="padding:8px 4px;font-size:.72rem">📥 APK UE</a>
+      </div>
+
+      <div class="flutter-cards">
+        <div class="flutter-card">
+          <strong style="font-size:.84rem">📱 app_cliente (UC)</strong>
+          <div class="code-pill" style="margin-top:6px">cd apps_mobile/app_cliente ; flutter run</div>
+        </div>
+        <div class="flutter-card">
+          <strong style="font-size:.84rem">🏪 app_vendedor (UP)</strong>
+          <div class="code-pill" style="margin-top:6px">cd apps_mobile/app_vendedor ; flutter run</div>
+        </div>
+        <div class="flutter-card">
+          <strong style="font-size:.84rem">🛵 app_entregador (UE)</strong>
+          <div class="code-pill" style="margin-top:6px">cd apps_mobile/app_entregador ; flutter run</div>
+        </div>
+        <div class="flutter-card">
+          <strong style="font-size:.84rem">🛡️ app_admin (UA)</strong>
+          <div class="code-pill" style="margin-top:6px">cd apps_mobile/app_admin ; flutter run</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barra de Navegação Inferior Fixa do Super-App -->
+  <nav class="bottom-nav-hub">
+    <a href="index.html" class="active"><span>🏠</span><span>Hub</span></a>
+    <a href="cliente/index.html"><span>🪴</span><span>Cliente</span></a>
+    <a href="vendedor/index.html"><span>🏪</span><span>Produtor</span></a>
+    <a href="entregador/index.html"><span>🛵</span><span>Entrega</span></a>
+    <a href="admin/index.html"><span>🛡️</span><span>Admin</span></a>
+  </nav>
+
+  <script>
+    function resetDemoData() {
+      if (confirm("Deseja restaurar todos os dados dos 4 aplicativos mobile para o estado original?")) {
+        localStorage.clear();
+        alert("Dados restaurados! Você pode abrir qualquer aplicativo com os dados padrão.");
+        window.location.reload();
+      }
+    }
+
+    function simulateFullOrder() {
+      const order = {
+        id: 12050,
+        customer: "Ana Cliente",
+        date: "Hoje, agora",
+        items: [{ productId: 1, qty: 1 }, { productId: 4, qty: 1 }],
+        status: "Pendente",
+        step: 0,
+        subtotal: 119.80,
+        total: 135.70,
+        address: "Rua das Flores, 123 • Cáceres - MT"
+      };
+
+      const orders = JSON.parse(localStorage.getItem('raiz_orders') || '[]');
+      orders.unshift(order);
+      localStorage.setItem('raiz_orders', JSON.stringify(orders));
+      localStorage.setItem('raiz_client_active_order', JSON.stringify(order));
+
+      const deliveries = JSON.parse(localStorage.getItem('raiz_deliveries') || '[]');
+      deliveries.unshift({
+        id: 5850,
+        distance: "2,3 km",
+        value: 15.90,
+        pickup: "Flora Verde",
+        pickupAddress: "Rua das Acácias, 45 • Cáceres - MT",
+        drop: "Jardim Verde",
+        dropAddress: "Rua das Flores, 123 • Cáceres - MT",
+        item: "Costela de Adão",
+        productId: 1,
+        fragile: true,
+        size: "Médio porte",
+        note: "Espécie botânica sensível. Manter posição vertical."
+      });
+      localStorage.setItem('raiz_deliveries', JSON.stringify(deliveries));
+
+      alert("Pedido #12050 gerado com sucesso! Abra o App do Produtor (UP), Entregador (UE) ou Admin (UA) para acompanhá-lo.");
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-backend.js"></script>
+  <script src="config/supabase-client.js"></script>
+  <script>
+    if (window.RaizDB) {
+      window.RaizDB.renderDbStatusUI('Portal Central');
+      if (window.RaizDB.isConfigured()) {
+        const btn = document.getElementById('btnPgHeader');
+        if (btn) btn.innerHTML = '🟢 PostgreSQL Conectado';
+      }
+    }
+
+    // Detecta retorno do OAuth (sucesso ou erro) na raiz
+    (async function checkOAuthRootResponse() {
+      const hash = window.location.hash;
+      const search = window.location.search;
+      const params = new URLSearchParams(hash.substring(1) || search.substring(1));
+      const error = params.get('error');
+      const errorDesc = params.get('error_description') || params.get('error_code');
+
+      if (error || errorDesc) {
+        const decoded = decodeURIComponent(errorDesc || error).replaceAll('+', ' ');
+        const banner = document.createElement('div');
+        banner.style.cssText = `
+          position: fixed;
+          top: 66px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 100000;
+          background: #FFF5F5;
+          border: 1px solid #FEB2B2;
+          color: #9B2C2C;
+          padding: 12px 14px;
+          border-radius: 14px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 12px;
+          max-width: 400px;
+          width: 92%;
+        `;
+        banner.innerHTML = `
+          <strong style="color:#C53030">⚠️ Aviso de Retorno OAuth:</strong>
+          <div style="margin:4px 0 8px">${decoded}</div>
+          <div style="display:flex;gap:8px">
+            <a href="login.html" style="background:#1B4332;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:11px">Ir para Login</a>
+            <button onclick="this.parentElement.parentElement.remove()" style="background:transparent;border:0;font-size:14px;cursor:pointer;color:#888">Fechar</button>
+          </div>
+        `;
+        document.body.appendChild(banner);
+        return;
+      }
+
+      if (hash.includes('access_token=') || search.includes('code=')) {
+        setTimeout(() => {
+          window.location.href = 'cliente/index.html';
+        }, 1200);
+      }
+    })();
+  </script>
+<a href="dados/index.html" style="position:fixed;bottom:78px;right:16px;z-index:50;background:#1b4332;color:white;border-radius:18px;padding:12px 16px;text-decoration:none;font:700 14px system-ui;box-shadow:0 6px 20px #0003">Dados e CRUD (online/offline)</a>
+</body>
+</html>

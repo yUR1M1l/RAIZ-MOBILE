@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RAIZ Admin" />
+  <title>RAIZ Mobile — App Administrativo & Governança (UA)</title>
+  <meta name="description" content="Dashboard administrativo, gestão de usuários, moderação de catálogo, disputas e auditoria de segurança RBAC do ecossistema RAIZ." />
+  <meta name="theme-color" content="#1B4332" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Conteúdo Principal do Aplicativo Administrativo (UA) -->
+  <div id="appView"></div>
+
+  <!-- Overlay para Modais -->
+  <div id="overlay" class="overlay" onclick="closeModal()"></div>
+
+  <!-- Modal Genérico (Cadastro/Edição de Usuário, Mediação de Disputa, etc.) -->
+  <div id="modal" class="modal" onclick="modalBackdrop(event)"></div>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Scripts de Conexão REST API, Banco de Dados PostgreSQL Online (Supabase) e Aplicação -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config/api-backend.js"></script>
+  <script src="../config/persistencia-config.js"></script>
+  <script src="../config/supabase-client.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+<a href="../dados/index.html" style="position:fixed;bottom:82px;right:10px;z-index:60;background:#1b4332;color:white;padding:12px;border-radius:12px;font:600 12px system-ui">Dados & CRUD</a>
+</body>
+</html>

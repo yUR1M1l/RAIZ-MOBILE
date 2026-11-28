@@ -1,0 +1,9 @@
+﻿name: raiz_ui
+description: Identidade visual compartilhada dos aplicativos RAIZ.
+publish_to: none
+version: 1.0.0
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter

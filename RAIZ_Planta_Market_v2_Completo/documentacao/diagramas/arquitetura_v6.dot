@@ -1,0 +1,28 @@
+digraph RAIZ {
+ rankdir=TB; graph [fontname="DejaVu Sans",pad=0.25,nodesep=0.45,ranksep=0.5,bgcolor="#FFFFFF"];
+ node [shape=box,style="rounded,filled",fillcolor="#F5FBF6",color="#77B59A",fontname="DejaVu Sans",fontsize=11,margin="0.22,0.15"];
+ edge [color="#2D6A4F",fontname="DejaVu Sans",fontsize=10,arrowsize=0.75];
+ web [label="Web / PWA RAIZ\nDados: cadastro, busca, CRUD",fillcolor="#D8F3DC"];
+ flutter [label="Flutter Android/iOS\nCliente e Vendedor",fillcolor="#D8F3DC"];
+ indexed [label="IndexedDB do navegador\nprodutos + perfil + pendências",fillcolor="#FFF1D9",color="#D0A45C"];
+ sqlite [label="SQLite do aparelho\nprodutos + perfil + pendências",fillcolor="#FFF1D9",color="#D0A45C"];
+ syncweb [label="Fila / sincronização Web\nJSON + UUID + RLS"];
+ syncflutter [label="Repositório Flutter\nJSON + UUID + RLS"];
+ auth [label="Supabase Auth\ne-mail / sessão",fillcolor="#D3E8F6",color="#679CC2"];
+ rest [label="Supabase REST / PostgREST\nHTTPS + JWT",fillcolor="#D3E8F6",color="#679CC2"];
+ pg [label="PostgreSQL Supabase\nraiz_perfis / raiz_produtos\nRLS proprietário",fillcolor="#D3E8F6",color="#679CC2"];
+ fast [label="FastAPI legado\nCRUD / pedidos",fillcolor="#EAEAFB",color="#A5A5D0"];
+ backend_sqlite [label="SQLite servidor\nraiz_marketplace.db\nBase independente",fillcolor="#EAEAFB",color="#A5A5D0"];
+ {rank=same;web;flutter;fast}
+ {rank=same;indexed;sqlite;backend_sqlite}
+ web -> indexed [label="salva / consulta offline"];
+ flutter -> sqlite [label="salva / consulta offline"];
+ indexed -> syncweb [label="pendências"];
+ sqlite -> syncflutter [label="pendências"];
+ syncweb -> auth [label="autentica"];
+ syncflutter -> auth [label="autentica"];
+ syncweb -> rest [label="HTTPS, upload/download"];
+ syncflutter -> rest [label="HTTPS, upload/download"];
+ rest -> pg [label="RLS"];
+ fast -> backend_sqlite [label="SQLAlchemy"];
+}

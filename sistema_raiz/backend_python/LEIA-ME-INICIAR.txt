@@ -1,0 +1,13 @@
+RAIZ Marketplace - Backend Python
+
+1. Extraia o ZIP para uma pasta no seu computador.
+2. Abra a pasta backend_python.
+3. Clique duas vezes em INICIAR_BACKEND.bat.
+4. Na primeira execucao, o script cria .venv e instala as dependencias.
+5. Com o servidor em execucao, abra http://127.0.0.1:8000/docs.
+
+Tambem pode abrir a pasta backend_python no VS Code e executar:
+   python -m pip install -r requirements.txt
+   python -m uvicorn main:app --reload
+
+Mantenha a janela do servidor aberta enquanto utiliza a API.
